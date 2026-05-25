@@ -1,0 +1,37 @@
+{% extends 'livros/base.html' %}
+
+{% block titulo %}Início - Acervo da Biblioteca{% endblock %}
+
+{% block conteudo %}
+<div class="row mb-4 align-items-center">
+    <div class="col">
+        <h1 class="display-5 fw-bold text-secondary">Nosso Acervo</h1>
+        <p class="text-muted">Explore os livros disponíveis na plataforma.</p>
+    </div>
+</div>
+
+<div class="row">
+    {% for livro in livros %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body">
+                    <span class="badge {% if livro.disponivel %}bg-success{% else %}bg-danger{% endif %} mb-2">
+                        {% if livro.disponivel %}Disponível{% else %}Emprestado{% endif %}
+                    </span>
+                    <h5 class="card-title fw-bold text-dark">{{ livro.titulo }}</h5>
+                    <h6 class="card-subtitle mb-2 text-muted">Por: {{ livro.autor.nome }}</h6>
+                    <p class="card-text text-truncate-3">{{ livro.resumo|default:"Sem resumo disponível." }}</p>
+                </div>
+                <div class="card-footer bg-transparent border-0 pb-3">
+                    <small class="text-muted d-block mb-2">Publicado em: {{ livro.data_publicacao|date:"d/m/Y" }}</small>
+                    <button class="btn btn-outline-warning btn-sm w-100 fw-bold">Ver Detalhes</button>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <div class="col-12 text-center my-5">
+            <p class="fs-4 text-muted">Nenhum livro cadastrado ainda. Vá ao painel admin e adicione alguns! 🚀</p>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}
